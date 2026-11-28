@@ -28,7 +28,8 @@ github/eslint-plugin-github
 iamturns/eslint-config-airbnb-typescript
 jest-community/eslint-plugin-jest
 mysticatea/eslint-plugin-node
-nickdeis/eslint-plugin-no-secretseslint-stylistic/eslint-stylistic
+nickdeis/eslint-plugin-no-secrets
+eslint-stylistic/eslint-stylistic
 playwright-community/eslint-plugin-playwright
 Shopify/web-configs
 sindresorhus/eslint-plugin-unicorn
