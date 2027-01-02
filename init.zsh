@@ -64,7 +64,7 @@ EOF
 ######################################################################
 #<
 #
-# Function: str str = p6df::modules::eslint::prompt::line()
+# Function: str str = p6df::modules::eslint::prompt::env()
 #
 #  Returns:
 #	str - str
@@ -72,7 +72,7 @@ EOF
 #  Environment:	 ESLINT_USE_FLAT_CONFIG
 #>
 ######################################################################
-p6df::modules::eslint::prompt::line() {
+p6df::modules::eslint::prompt::env() {
 
   local str=""
 
@@ -89,7 +89,7 @@ p6df::modules::eslint::prompt::line() {
 
   for ext in js json yaml yml; do
     if p6_file_exists ".eslintrc.$ext"; then
-      str="${str}file:[.eslintrc.js]"
+      str="${str}file:[.eslintrc.$ext]"
     fi
   done
 
@@ -132,6 +132,29 @@ p6df::modules::eslint::plugins() {
 ######################################################################
 #<
 #
+# Function: p6df::modules::eslint::clone(dir, repo)
+#
+#  Args:
+#	dir - parent directory for the clone
+#	repo - org/repo on github
+#
+#>
+######################################################################
+p6df::modules::eslint::clone() {
+  local dir="$1"
+  local repo="$2"
+
+  local dest="$dir/${repo##*/}"
+  if ! p6_dir_exists "$dest"; then
+    p6_git_cli_clone "https://github.com/$repo.git" "$dest"
+  fi
+
+  p6_return_void
+}
+
+######################################################################
+#<
+#
 # Function: p6df::modules::eslint::clones()
 #
 #  Environment:	 P6_DFZ_SRC_FOCUSED_DIR P6_DFZ_SRC_P6M7G8_DOTFILES_DIR
@@ -141,7 +164,8 @@ p6df::modules::eslint::clones() {
 
   p6_github_cli_parallel_clone eslint "$P6_DFZ_SRC_FOCUSED_DIR"
 
-  p6_run_parallel "0" "4" "$(cat "$P6_DFZ_SRC_P6M7G8_DOTFILES_DIR"/p6df-js/conf/eslints)" "p6_git_p6_clone" "" "$P6_DFZ_SRC_FOCUSED_DIR"
+  p6_run_parallel "0" "4" "$(cat "$P6_DFZ_SRC_P6M7G8_DOTFILES_DIR"/p6df-eslint/conf/eslints)" \
+    "p6df::modules::eslint::clone" "$P6_DFZ_SRC_FOCUSED_DIR"
 
   p6_return_void
 }
